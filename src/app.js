@@ -1,0 +1,13 @@
+const express=require("express");
+const cors=require("cors");
+const {securityMiddlewares}=require("./middlewares/security");
+const {errorHandler,notFoundHandler}=require("./middlewares/errorHandler");
+const mailRoutes=require("./routes/mail.routes");
+const app=express();
+app.use(express.json());
+app.use(cors());
+app.use(securityMiddlewares);
+app.use("/api/mail",mailRoutes);
+app.use(notFoundHandler);
+app.use(errorHandler);
+module.exports=app;
